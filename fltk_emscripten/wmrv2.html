@@ -10,7 +10,6 @@
       // while the main thread is blocked, and opening a file blocks it.
       globalThis.__tlWCWorkerUrl = 'WebCodecsWorker.js';
       globalThis.__tlWCWorker = new Worker(globalThis.__tlWCWorkerUrl);
-      console.log('page: decode worker pre-created');
     </script>
 </head>
 <body>
@@ -57,7 +56,6 @@
                 // rather than later.
                 if (memory.buffer.byteLength > 0) {
                     globalThis.__tlMemoryMax = maximums[i];
-                    console.log('page: wasm memory maximum ' + maximums[i] + 'MB');
                     return memory;
                 }
             } catch (e) {
