@@ -4,6 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>wmrv2</title>
+    <link rel="icon" href="data:,">
+    <script>
+      (function () {
+	  const Orig = window.AudioContext || window.webkitAudioContext;
+	  const ctxs = [];
+	  function Patched(...a) { const c = new Orig(...a); ctxs.push(c); return c; }
+	  Patched.prototype = Orig.prototype;
+	  window.AudioContext = Patched;
+	  const resume = () => ctxs.forEach(c => c.state !== 'running' && c.resume());
+	  ['pointerdown', 'keydown', 'touchend'].forEach(
+              e => addEventListener(e, resume, { capture: true }));
+      })();
+    </script>
     <script src="coi-serviceworker.min.js"></script>
     <script>
       // Start the decode worker while the page is idle. A worker can't start
